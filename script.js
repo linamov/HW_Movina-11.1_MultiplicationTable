@@ -1,9 +1,7 @@
-
 const generateBtn = document.getElementById('generateBtn');
 const tableContainer = document.getElementById('tableContainer');
 
-generateBtn.addEventListener('click', () => {
-  
+generateBtn.addEventListener('click', function() {
     tableContainer.innerHTML = '';
 
     const table = document.createElement('table');
@@ -29,10 +27,16 @@ generateBtn.addEventListener('click', () => {
         for (let j = 1; j <= 10; j++) {
             const cell = document.createElement('td');
             cell.textContent = i * j;
+
+            cell.addEventListener('click', function() {
+                alert('Cell clicked! Value: ' + cell.textContent);
+            });
+
             row.appendChild(cell);
         }
 
         table.appendChild(row);
     }
+
     tableContainer.appendChild(table);
 });
